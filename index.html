@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agro Forte Sustentável</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#d4f5d0;
+}
+
+h1{
+    color:#2e7d32;
+}
+
+#game{
+    margin-top:20px;
+}
+
+button{
+    padding:15px;
+    margin:10px;
+    font-size:16px;
+    cursor:pointer;
+    border:none;
+    border-radius:10px;
+}
+
+.correto{
+    background:#4caf50;
+    color:white;
+}
+
+.errado{
+    background:#f44336;
+    color:white;
+}
+
+#score{
+    font-size:24px;
+    margin:20px;
+}
+</style>
+</head>
+<body>
+
+<h1>🌱 Agro Forte Sustentável 🌱</h1>
+
+<p>Clique apenas nas ações sustentáveis!</p>
+
+<div id="score">Pontos: 0</div>
+
+<div id="game"></div>
+
+<script>
+let pontos = 0;
+
+const acoes = [
+    {texto:"Plantar árvores", correto:true},
+    {texto:"Economizar água", correto:true},
+    {texto:"Reciclar resíduos", correto:true},
+    {texto:"Desperdiçar água", correto:false},
+    {texto:"Poluir rios", correto:false},
+    {texto:"Queimar lixo", correto:false}
+];
+
+function embaralhar(){
+    return acoes.sort(() => Math.random() - 0.5);
+}
+
+function criarJogo(){
+    const game = document.getElementById("game");
+    game.innerHTML = "";
+
+    embaralhar().forEach(acao => {
+        const btn = document.createElement("button");
+        btn.textContent = acao.texto;
+
+        btn.onclick = () => {
+            if(acao.correto){
+                pontos++;
+                alert("✅ Boa escolha!");
+            }else{
+                pontos--;
+                alert("❌ Essa prática não é sustentável!");
+            }
+
+            document.getElementById("score").textContent =
+            "Pontos: " + pontos;
+        };
+
+        game.appendChild(btn);
+    });
+}
+
+criarJogo();
+</script>
+
+</body>
+</html>
